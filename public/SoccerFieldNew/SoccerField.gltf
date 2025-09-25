@@ -4,8 +4,6 @@
 		"version":"2.0"
 	},
 	"extensionsUsed":[
-		"KHR_materials_specular",
-		"KHR_materials_anisotropy",
 		"EXT_texture_webp",
 		"KHR_texture_transform"
 	],
@@ -443,10 +441,10 @@
 					"KHR_texture_transform":{
 						"offset":[
 							0.44999998807907104,
-							-0.10999999940395355
+							0
 						],
 						"scale":[
-							0.5300000309944153,
+							0.5,
 							1
 						]
 					}
@@ -460,10 +458,10 @@
 						"KHR_texture_transform":{
 							"offset":[
 								0.44999998807907104,
-								-0.10999999940395355
+								0
 							],
 							"scale":[
-								0.5300000309944153,
+								0.5,
 								1
 							]
 						}
@@ -471,39 +469,18 @@
 					"index":3
 				},
 				"metallicFactor":0,
-				"roughnessFactor":0.4000000059604645
+				"roughnessFactor":0.22499999403953552
 			}
 		},
 		{
 			"doubleSided":true,
-			"emissiveFactor":[
-				1,
-				1,
-				1
-			],
-			"emissiveTexture":{
-				"index":4
-			},
-			"extensions":{
-				"KHR_materials_specular":{
-					"specularColorFactor":[
-						1.4909090995788574,
-						1.4909090995788574,
-						1.4909090995788574
-					]
-				},
-				"KHR_materials_anisotropy":{
-					"anisotropyStrength":0.5454545617103577,
-					"anisotropyRotation":3.8555910520432968
-				}
-			},
 			"name":"SoccerFieldOuterMaterial.001",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
-					"index":5
+					"index":4
 				},
 				"metallicFactor":0,
-				"roughnessFactor":0.8500000238418579
+				"roughnessFactor":0.5
 			}
 		},
 		{
@@ -526,7 +503,7 @@
 			"name":"BottlesTexture",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
-					"index":6
+					"index":5
 				},
 				"metallicFactor":0,
 				"roughnessFactor":0.11818182468414307
@@ -1183,14 +1160,6 @@
 				}
 			},
 			"sampler":0
-		},
-		{
-			"extensions":{
-				"EXT_texture_webp":{
-					"source":5
-				}
-			},
-			"sampler":0
 		}
 	],
 	"images":[
@@ -1206,18 +1175,13 @@
 		},
 		{
 			"mimeType":"image/webp",
-			"name":"row-updated",
-			"uri":"row-updated.webp"
+			"name":"ROW-LOKO",
+			"uri":"ROW-LOKO.webp"
 		},
 		{
 			"mimeType":"image/webp",
-			"name":"field_emission",
-			"uri":"field_emission.webp"
-		},
-		{
-			"mimeType":"image/webp",
-			"name":"FIELD",
-			"uri":"FIELD.webp"
+			"name":"FIELD-LOKO",
+			"uri":"FIELD-LOKO.webp"
 		},
 		{
 			"mimeType":"image/webp",
