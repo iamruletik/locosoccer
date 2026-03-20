@@ -323,7 +323,7 @@ export class Penalty {
         yoyo: true,
         repeat: -1,
         ease: "none",
-        duration: 0.8
+        duration: 1.6
     }).restart()
 
 
