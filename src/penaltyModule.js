@@ -58,6 +58,7 @@ export class Penalty {
     this.buttonState = BUTTON_IDLE
     this.penaltyButton = document.querySelector("#penalty")
     this.kickButton = document.querySelector("#kickButton")
+    this.instButton = document.querySelector("#instructionSecondButton")
     this.closeButton = document.querySelector("#closePenalty")
     this.objectNames = [ 
                             "BottleCap01", "BottleCap02", "BottleCap03", "BottleCap04",  "BottleCap05", "BottleCap06", 
@@ -112,6 +113,7 @@ export class Penalty {
         this.closeButton.style.visibility = "visible"
         this.goalCounterContainer.style.visibility = "visible"
         this.kickButton.style.visibility = "visible"
+        this.instButton.style.visibility = "visible"
         this.controls.removeEventListener("rest", cameraRest)
     }
 
@@ -362,6 +364,7 @@ export class Penalty {
 
 
     this.closeButton.style.visibility = "hidden"
+    this.instButton.style.visibility = "hidden"
     this.kickButton.style.visibility = "hidden"
     this.goalCounterContainer.style.visibility = "hidden"
     this.penaltyButton.style.visibility = "visible"

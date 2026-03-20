@@ -89,6 +89,8 @@ loop.start()
 loop.updatables.push(cameraControls)
 
 penaltyButton.addEventListener("click", (event) => {
+    document.querySelector(".instructionButton").style.visibility = "hidden"
+    showSecondGuideWindow()
     penalty.isExiting = false
     penalty.goalCount = 0
     penalty.init()
@@ -109,6 +111,7 @@ loop.updatables.push(physicsDebugger)
 
 
 closeButton.addEventListener("click", (event) => {
+    document.querySelector(".instructionButton").style.visibility = "visible"
     penalty.isExiting = true
     penalty.stop()
     cameraControls.dolly(-18, true)
@@ -207,3 +210,164 @@ function inactivityTimeout() {
 
 inactivityTimeout()
 
+let closeInstructionsButton = document.querySelector(".closeInstButton")
+let instructionContainer = document.querySelector(".instruction")
+let openInstructionsButton = document.querySelector(".instructionButton")
+let nextInstructionsButton = document.querySelector(".nextInstButton")
+let secondInstructionsButton = document.querySelector("#instructionSecondButton")
+
+let isSecondButtonClicked = false
+
+
+closeInstructionsButton.addEventListener("click", (e) => {
+
+    gsap.to(instructionContainer, {
+        autoAlpha: 0
+    })
+
+    if (isSecondButtonClicked == false) {
+
+            gsap.to(openInstructionsButton, {
+                autoAlpha: 1
+            })
+    }
+
+    isSecondButtonClicked = false
+
+}, true)
+
+
+
+openInstructionsButton.addEventListener("click", (e) => {
+
+    gsap.to(instructionContainer, {
+        autoAlpha: 1
+    })
+
+    gsap.to(openInstructionsButton, {
+        autoAlpha: 0
+    })
+
+    gsap.to("#inst1", {
+        autoAlpha: 1
+    })
+
+
+    gsap.to("#inst2", {
+        autoAlpha: 0
+    })
+
+    gsap.to(nextInstructionsButton, {
+        autoAlpha: 1
+    })
+
+
+}, true)
+
+
+secondInstructionsButton.addEventListener("click", (e) => {
+
+    isSecondButtonClicked = true
+
+    gsap.to(instructionContainer, {
+        autoAlpha: 1
+    })
+
+    gsap.to("#inst1", {
+        autoAlpha: 1
+    })
+
+
+    gsap.to("#inst2", {
+        autoAlpha: 0
+    })
+
+    gsap.to(nextInstructionsButton, {
+        autoAlpha: 1
+    })
+
+
+}, true)
+
+
+nextInstructionsButton.addEventListener("click", (e) => {
+
+    gsap.to("#inst1", {
+        autoAlpha: 0
+    })
+
+    gsap.to("#inst2", {
+        autoAlpha: 1
+    })
+
+    gsap.to(nextInstructionsButton, {
+        autoAlpha: 0
+    })
+
+}, true)
+
+
+
+startButton.addEventListener("click", (event) => {
+
+    startButton.play()
+    startScreenTimeline.restart()
+
+    gsap.to(instructionContainer, {
+        autoAlpha: 1
+    })
+
+    gsap.to(openInstructionsButton, {
+        autoAlpha: 0
+    })
+
+    gsap.to(openInstructionsButton, {
+        autoAlpha: 0
+    })
+
+    gsap.to("#inst1", {
+        autoAlpha: 1
+    })
+
+
+    gsap.to("#inst2", {
+        autoAlpha: 0
+    })
+
+    gsap.to(nextInstructionsButton, {
+        autoAlpha: 0
+    })
+
+})
+
+
+function showSecondGuideWindow() {
+
+
+    isSecondButtonClicked = true
+
+    gsap.to(instructionContainer, {
+        autoAlpha: 1
+    })
+
+    gsap.to(openInstructionsButton, {
+        autoAlpha: 0
+    })
+
+    gsap.to(openInstructionsButton, {
+        autoAlpha: 0
+    })
+
+    gsap.to("#inst1", {
+        autoAlpha: 0
+    })
+
+
+    gsap.to("#inst2", {
+        autoAlpha: 1
+    })
+
+    gsap.to(nextInstructionsButton, {
+        autoAlpha: 0
+    })
+}
